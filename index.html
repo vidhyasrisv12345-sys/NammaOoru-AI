@@ -1,61 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NammaOoru AI — Local problems, collective solutions</title>
-<link rel="stylesheet" href="app/styles.css">
-<script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#087f75">
+  <meta name="description" content="NammaOoru AI helps families organise healthcare follow-ups, care plans and appointments.">
+
+  <title>NammaOoru AI | Healthcare Follow-up for Every Family</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">ந</span><span>NammaOoru <small>AI</small></span></a>
-  <nav><a href="#how">How it works</a><a href="#reports">Community reports</a><button id="langToggle" class="btn btn-quiet">தமிழ் / EN</button></nav>
-</header>
-<main>
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow" data-i18n="eyebrow">CIVIC ACTION, MADE SIMPLE</span>
-    <h1 data-i18n="heroTitle">Your street.<br><em>Your voice.</em><br>Your NammaOoru.</h1>
-    <p data-i18n="heroText">Report local problems with evidence, help neighbours see what needs attention, and track every issue from report to resolution.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#report" data-i18n="reportBtn">＋ Report an issue</a><a class="btn btn-outline" href="#reports" data-i18n="exploreBtn">Explore community reports ↓</a></div>
-    <div class="trust-row"><span>● Photo evidence</span><span>● Transparent status</span><span>● Community-first</span></div>
-  </div>
-  <div class="hero-art">
-    <div class="art-sun"></div><div class="art-road"></div><div class="art-house house-a"><i></i></div><div class="art-house house-b"><i></i></div>
-    <div class="art-tree tree-a"></div><div class="art-tree tree-b"></div><div class="art-pin"><span>!</span></div>
-    <div class="floating-card"><span class="live-dot"></span><div><b>Streetlight reported</b><small>Ward 12 · Community verified</small></div><span class="status-pill">Open</span></div>
-  </div>
-</section>
-<section class="stats">
-  <div><strong id="statTotal">03</strong><span>Demo reports</span></div><div><strong>3</strong><span>Simple steps</span></div><div><strong>2</strong><span>Languages planned</span></div><div><strong>1</strong><span>Shared neighbourhood</span></div>
-</section>
-<section class="section" id="how">
-  <div class="section-heading"><div><span class="eyebrow">FROM ISSUE TO ACTION</span><h2>Small reports can spark<br>real local change.</h2></div><p>One shared view makes it easier for residents to spot repeat problems, support each other and follow progress.</p></div>
-  <div class="steps"><article><span class="step-no">01</span><div class="step-icon">📷</div><h3>Capture</h3><p>Add a clear photo, choose a category and describe the issue in your own words.</p></article><article><span class="step-no">02</span><div class="step-icon">📍</div><h3>Locate</h3><p>Share a landmark or area so neighbours can understand where help is needed.</p></article><article><span class="step-no">03</span><div class="step-icon">🤝</div><h3>Follow through</h3><p>Track the status and add support to reports that matter to your community.</p></article></div>
-</section>
-<section class="report-layout section" id="report">
-  <div class="form-intro"><span class="eyebrow">MAKE IT VISIBLE</span><h2>What needs<br>attention nearby?</h2><p>Start with one issue. A useful report is specific, respectful and safe.</p>
-    <div class="privacy-note"><span>🛡️</span><div><b>Privacy by design</b><p>Don't include faces, private documents or personal phone numbers in photos. This prototype stores reports only in this browser.</p></div></div>
-  </div>
-  <form id="reportForm" class="report-form">
-    <label for="issueTitle">Short title <span>*</span></label><input id="issueTitle" required maxlength="80" placeholder="e.g. Water leaking near bus stop">
-    <div class="form-row"><div><label for="category">Category <span>*</span></label><select id="category" required><option value="">Choose category</option><option>Road / pothole</option><option>Garbage / cleanliness</option><option>Water leak</option><option>Streetlight</option><option>Drainage / flooding</option><option>Public safety</option><option>Other</option></select></div><div><label for="area">Area / landmark <span>*</span></label><input id="area" required maxlength="100" placeholder="e.g. near library gate"></div></div>
-    <label for="description">What happened? <span>*</span></label><textarea id="description" required maxlength="500" rows="3" placeholder="Describe what you observed and why it matters."></textarea>
-    <label>Photo evidence <small>(optional)</small></label><div class="upload-row"><button type="button" id="uploadBtn" class="btn btn-outline">＋ Add photo</button><span id="uploadStatus">No photo added</span></div><input type="hidden" id="photoUrl">
-    <div class="form-row"><div><label for="reporter">Display name <small>(optional)</small></label><input id="reporter" maxlength="40" placeholder="Neighbour"></div><div><label for="urgency">Priority</label><select id="urgency"><option>Normal</option><option>Urgent</option></select></div></div>
-    <button class="btn btn-primary submit-btn" type="submit">Publish community report ↗</button>
-    <p class="form-footnote">Demo prototype · no government affiliation · do not use for emergencies.</p>
-  </form>
-</section>
-<section class="section reports-section" id="reports">
-  <div class="section-heading"><div><span class="eyebrow">YOUR COMMUNITY AT A GLANCE</span><h2>Reports that need<br>eyes and action.</h2></div><div class="filters"><select id="filterCategory" aria-label="Filter by category"><option value="All">All categories</option><option>Road / pothole</option><option>Garbage / cleanliness</option><option>Water leak</option><option>Streetlight</option><option>Drainage / flooding</option><option>Public safety</option><option>Other</option></select><select id="filterStatus" aria-label="Filter by status"><option value="All">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></div></div>
-  <div id="reportGrid" class="report-grid"></div>
-  <div id="emptyState" class="empty-state" hidden><span>🌱</span><h3>No reports match that filter</h3><p>Try another filter or be the first to report an issue.</p></div>
-</section>
-<section class="cta"><div><span class="eyebrow">BUILT FOR THE NEIGHBOURHOOD</span><h2>Better places begin<br>with people who care.</h2></div><a class="btn btn-light" href="#report">Add your first report ↗</a></section>
-</main>
-<footer><a class="brand" href="#"><span class="brand-mark">ந</span><span>NammaOoru <small>AI</small></span></a><p>A student-built civic-tech prototype for safer, cleaner, more responsive neighbourhoods.</p><span>Hacktober HackDays · Tech for Social Good · 2026</span></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-  <script src="app/cloudinary-config.js"></script>
-<script src="app/app.js"></script>
-</body></html>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-icon">N</span>
+      <span>
+        <strong>NammaOoru AI</strong>
+        <small>Healthcare for every family</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <a href="#dashboard" class="nav-button">Explore Demo ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          HEALTHCARE FOLLOW-UP, MADE SIMPLE
+        </span>
+
+        <h1>
+          Better care doesn't
+          <span>stop at the hospital.</span>
+        </h1>
+
+        <p class="hero-description">
+          Helping patients and families stay connected to their
+          healthcare journey through organised follow-ups,
+          medicine reminders and accessible support.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#dashboard" class="button button-primary">
+            Explore the platform →
+          </a>
+
+          <a href="#how-it-works" class="button button-secondary">
+            Discover how it works
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span>✓ Family-centred care</span>
+          <span>✓ Accessible support</span>
+          <span>✓ Organised follow-ups</span>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-decoration decoration-one"></div>
+        <div class="hero-decoration decoration-two"></div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <span class="muted-label">CARE OVERVIEW</span>
+              <h3>Your health journey</h3>
+            </div>
+            <span class="health-icon">✚</span>
+          </div>
+
+          <div class="care-progress">
+            <div class="progress-circle">
+              <span>75%</span>
+            </div>
+            <div>
+              <strong>Care plan progress</strong>
+              <p>Keep your follow-ups organised.</p>
+            </div>
+          </div>
+
+          <div class="mini-task">
+            <span class="task-icon">💊</span>
+            <div>
+              <strong>Medicine schedule</strong>
+              <small>Organised reminders</small>
+            </div>
+            <span class="task-check">✓</span>
+          </div>
+
+          <div class="mini-task">
+            <span class="task-icon">📅</span>
+            <div>
+              <strong>Doctor follow-up</strong>
+              <small>Appointment tracking</small>
+            </div>
+            <span class="task-check">✓</span>
+          </div>
+
+          <div class="mini-task">
+            <span class="task-icon">👨‍👩‍👧</span>
+            <div>
+              <strong>Family support</strong>
+              <small>Caregiver coordination</small>
+            </div>
+            <span class="task-check">✓</span>
+          </div>
+
+          <p class="demo-note">Illustrative dashboard · Demo data</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission strip -->
+    <section class="mission-strip">
+      <div>
+        <span class="mission-symbol">♡</span>
+        <div>
+          <strong>Care beyond consultation</strong>
+          <p>Supporting the journey after a hospital visit.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="mission-symbol">⌂</span>
+        <div>
+          <strong>Family-centred approach</strong>
+          <p>Helping families stay organised.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="mission-symbol">✚</span>
+        <div>
+          <strong>Accessible healthcare</strong>
+          <p>Designed with communities in mind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem and solution -->
+    <section class="section problem-section" id="about">
+      <div class="section-heading">
+        <span class="eyebrow">WHY NAMMAOORU AI?</span>
+        <h2>Healthcare needs don't end<br>when patients return home.</h2>
+        <p>
+          Families may struggle to organise follow-up appointments,
+          prescribed medicine schedules and post-discharge care.
+          NammaOoru AI aims to make these steps easier to manage.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <article class="problem-card">
+          <span>01</span>
+          <div class="problem-icon">📋</div>
+          <h3>Scattered information</h3>
+          <p>
+            Important care instructions and reports can be difficult
+            for families to organise and retrieve.
+          </p>
+        </article>
+
+        <article class="problem-card">
+          <span>02</span>
+          <div class="problem-icon">⏰</div>
+          <h3>Missed follow-ups</h3>
+          <p>
+            Patients may find it difficult to keep track of
+            appointments and prescribed schedules.
+          </p>
+        </article>
+
+        <article class="problem-card">
+          <span>03</span>
+          <div class="problem-icon">🤝</div>
+          <h3>Limited coordination</h3>
+          <p>
+            Families and caregivers need a clearer way to organise
+            ongoing care responsibilities.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">OUR PLATFORM</span>
+        <h2>One organised place<br>for continued care.</h2>
+        <p>
+          A proposed set of digital tools to help patients,
+          caregivers and families manage healthcare follow-ups.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card feature-highlight">
+          <div class="feature-icon">💊</div>
+          <h3>Medicine reminders</h3>
+          <p>
+            Organise prescribed medicine schedules and help patients
+            keep track of reminders.
+          </p>
+          <span class="feature-tag">Care management</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Appointment tracking</h3>
+          <p>
+            Keep upcoming doctor appointments and follow-up dates
+            organised in one place.
+          </p>
+          <span class="feature-tag">Follow-up support</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">👨‍👩‍👧</div>
+          <h3>Family & caregiver support</h3>
+          <p>
+            Help authorised family members stay informed about
+            care schedules and responsibilities.
+          </p>
+          <span class="feature-tag">Family-centred</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📁</div>
+          <h3>Healthcare documents</h3>
+          <p>
+            An organised place for patients to manage reports,
+            prescriptions and other healthcare documents.
+          </p>
+          <span class="feature-tag">Digital records</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h3>Healthcare professional access</h3>
+          <p>
+            A proposed connection to doctors and nursing
+            professionals for appropriate support.
+          </p>
+          <span class="feature-tag">Professional support</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Language accessibility</h3>
+          <p>
+            An inclusive experience designed to support
+            communication in English and Indian languages.
+          </p>
+          <span class="feature-tag">Inclusive design</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section workflow-section" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">SIMPLE AND ORGANISED</span>
+        <h2>How NammaOoru AI works</h2>
+        <p>
+          A proposed care-continuity journey that keeps patients
+          and their families better organised.
+        </p>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <div class="workflow-number">01</div>
+          <div class="workflow-icon">🏥</div>
+          <h3>Receive care instructions</h3>
+          <p>
+            Start with the care information and instructions
+            provided by the healthcare professional.
+          </p>
+        </article>
+
+        <article class="workflow-step">
+          <div class="workflow-number">02</div>
+          <div class="workflow-icon">📱</div>
+          <h3>Organise your care</h3>
+          <p>
+            Arrange approved reminders, appointments and
+            relevant healthcare documents.
+          </p>
+        </article>
+
+        <article class="workflow-step">
+          <div class="workflow-number">03</div>
+          <div class="workflow-icon">🤝</div>
+          <h3>Stay connected</h3>
+          <p>
+            Keep families informed and access appropriate
+            healthcare support when needed.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Demo dashboard -->
+    <section class="section dashboard-section" id="dashboard">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">INTERACTIVE PREVIEW</span>
+          <h2>Your care, organised.</h2>
+          <p>Explore a sample patient dashboard using demonstration data.</p>
+        </div>
+        <span class="demo-badge">DEMO PREVIEW</span>
+      </div>
+
+      <div class="dashboard">
+        <aside class="dashboard-sidebar">
+          <div class="dashboard-brand">N <strong>NammaOoru AI</strong></div>
+          <span class="sidebar-label">OVERVIEW</span>
+          <a href="#dashboard" class="sidebar-link active">▦ Dashboard</a>
+          <a href="#reminders" class="sidebar-link">◷ Reminders</a>
+          <a href="#documents" class="sidebar-link">▤ Documents</a>
+          <a href="#appointments" class="sidebar-link">♡ Appointments</a>
+          <p class="sidebar-disclaimer">Sample interface only</p>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="dashboard-welcome">
+            <div>
+              <span class="muted-label">PATIENT DASHBOARD</span>
+              <h3>Welcome to your care space</h3>
+              <p>Here is a preview of how your care information could be organised.</p>
+            </div>
+            <span class="avatar">P</span>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="dash-stat">
+              <span>💊</span>
+              <small>Medicine schedules</small>
+              <strong>02</strong>
+            </div>
+            <div class="dash-stat">
+              <span>📅</span>
+              <small>Upcoming appointments</small>
+              <strong>01</strong>
+            </div>
+            <div class="dash-stat">
+              <span>📁</span>
+              <small>Saved documents</small>
+              <strong>03</strong>
+            </div>
+          </div>
+
+          <div class="dashboard-panels">
+            <div class="dashboard-panel" id="reminders">
+              <div class="panel-heading">
+                <h4>Today's reminders</h4>
+                <span>Sample</span>
+              </div>
+
+              <div class="reminder-item">
+                <span class="reminder-symbol">💊</span>
+                <div>
+                  <strong>Medicine reminder</strong>
+                  <small>Sample schedule · 9:00 AM</small>
+                </div>
+                <span class="reminder-status">Demo</span>
+              </div>
+
+              <div class="reminder-item">
+                <span class="reminder-symbol">📅</span>
+                <div>
+                  <strong>Follow-up appointment</strong>
+                  <small>Sample schedule · 4:00 PM</small>
+                </div>
+                <span class="reminder-status">Demo</span>
+              </div>
+            </div>
+
+            <div class="dashboard-panel" id="appointments">
+              <div class="panel-heading">
+                <h4>Care overview</h4>
+                <span>Preview</span>
+              </div>
+              <div class="care-overview">
+                <span class="overview-icon">♡</span>
+                <div>
+                  <strong>Stay organised</strong>
+                  <p>Keep your approved care instructions and follow-ups together.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-panel document-panel" id="documents">
+            <div class="panel-heading">
+              <h4>Healthcare documents</h4>
+              <span>Sample records</span>
+            </div>
+            <div class="document-row">
+              <span>📄</span>
+              <div>
+                <strong>Medical report</strong>
+                <small>Demonstration document</small>
+              </div>
+              <span class="document-label">Sample</span>
+            </div>
+            <div class="document-row">
+              <span>📄</span>
+              <div>
+                <strong>Prescription record</strong>
+                <small>Demonstration document</small>
+              </div>
+              <span class="document-label">Sample</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust and safety -->
+    <section class="section safety-section">
+      <div class="safety-card">
+        <div class="safety-icon">🛡️</div>
+        <div>
+          <span class="eyebrow">CARE WITH RESPONSIBILITY</span>
+          <h2>Your health information deserves care.</h2>
+          <p>
+            Healthcare information should be handled with privacy,
+            consent and appropriate security. Medical decisions
+            must remain with qualified healthcare professionals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <span class="eyebrow">A BETTER CONNECTED CARE JOURNEY</span>
+      <h2>Because every family<br>deserves continued care.</h2>
+      <p>
+        Building a more organised and accessible healthcare
+        follow-up experience for communities.
+      </p>
+      <a href="#dashboard" class="button button-light">Explore the demo ↑</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="brand footer-brand">
+      <span class="brand-icon">N</span>
+      <span>
+        <strong>NammaOoru AI</strong>
+        <small>Healthcare for every family</small>
+      </span>
+    </a>
+
+    <p>Student-built healthcare technology prototype.</p>
+    <p class="footer-note">
+      Not a medical service. Not affiliated with any hospital or government body.
+      Do not use this prototype for emergencies or medical decisions.
+    </p>
+    <span>© 2026 NammaOoru AI · Prototype</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
