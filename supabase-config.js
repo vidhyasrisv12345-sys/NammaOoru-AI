@@ -1,24 +1,40 @@
 "use strict";
 
-/*
- * MEDICAL AI - SUPABASE CONNECTION
- * This file connects the website to Supabase.
+/**
+ * MEDICAL AI
+ * Supabase Client Configuration
  */
 
 (function () {
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const CONFIG = Object.freeze({
+        url: "https://fhedluwdnwqmmcehtlpy.supabase.co",
+        publishableKey: "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"
+    });
 
-    const SUPABASE_PUBLISHABLE_KEY =
-        "YOUR_SUPABASE_PUBLISHABLE_KEY";
-
-    if (!window.supabase || !window.supabase.createClient) {
-        console.error("Supabase library is not loaded.");
+    // Validate configuration
+    if (!CONFIG.url || !CONFIG.publishableKey ||
+        CONFIG.publishableKey.includes("PASTE_YOUR")) {
+        console.error("Medical AI: Supabase configuration is incomplete.");
         return;
     }
 
+    // Verify Supabase library
+    if (!window.supabase ||
+        typeof window.supabase.createClient !== "function") {
+        console.error("Medical AI: Supabase library is not loaded.");
+        return;
+    }
+
+    // Prevent duplicate initialization
+    if (window.medicalSupabase) {
+        console.warn("Medical AI: Supabase is already initialized.");
+        return;
+    }
+
+    // Initialize Supabase
     window.medicalSupabase = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY,
+        CONFIG.url,
+        CONFIG.publishableKey,
         {
             auth: {
                 autoRefreshToken: true,
@@ -28,5 +44,5 @@
         }
     );
 
-    console.log("Medical AI Supabase client initialized.");
+    console.log("Medical AI: Supabase client initialized.");
 })();
