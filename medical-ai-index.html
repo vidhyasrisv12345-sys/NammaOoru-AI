@@ -1,499 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<meta name="description" content="Medical AI - Your digital healthcare companion for health education, first aid and healthcare assistance.">
+<title>Medical AI | Your Digital Health Companion</title>
 
-  <meta name="theme-color" content="#087f75">
-  <meta name="description" content="NammaOoru AI helps families organise healthcare follow-ups, care plans and appointments.">
-
-  <title>NammaOoru AI | Healthcare Follow-up for Every Family</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
+<!-- CSS DESIGN START -->
+<style>
+:root {
+  --navy:#071b35;
+  --blue:#1264db;
+  --cyan:#25c4d8;
+  --light:#f3f8ff;
+  --white:#ffffff;
+  --text:#19324f;
+  --muted:#64758b;
+  --border:#e2eaf4;
+  --shadow:0 12px 35px rgba(10,40,80,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
+header{
+ background:rgba(7,27,53,.97);
+ color:white;position:sticky;top:0;z-index:100;
+}
+.navbar{
+ min-height:72px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:14px;color:#e2edff}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;color:white;
+ border:1px solid #52647b;padding:7px 12px;border-radius:8px}
+.hero{
+ background:linear-gradient(120deg,#071b35,#104b91);
+ color:white;padding:90px 0 85px;overflow:hidden;
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.3fr .7fr;
+ align-items:center;gap:45px;
+}
+.tag{
+ display:inline-block;padding:7px 13px;border-radius:30px;
+ background:#ffffff18;color:#a9f5ff;font-size:13px;
+ margin-bottom:20px;
+}
+.hero h1{font-size:clamp(36px,5vw,57px);line-height:1.12;
+ margin-bottom:20px}
+.hero h1 span{color:#49dce9}
+.hero p{max-width:590px;color:#d8e7fa;margin-bottom:27px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+ display:inline-block;border:0;border-radius:9px;
+ padding:13px 21px;font-weight:700;
+}
+.primary{background:var(--cyan);color:#06253d}
+.secondary{border:1px solid #a9c5e5;color:white}
+.hero-panel{
+ background:#ffffff12;border:1px solid #ffffff30;
+ padding:28px;border-radius:20px;
+}
+.hero-icon{font-size:65px;margin-bottom:12px}
+.hero-panel h2{font-size:23px;margin-bottom:10px}
+.hero-panel p{font-size:14px;margin:0;color:#d7e9ff}
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;color:var(--navy);margin-bottom:8px}
+.section-title p{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ padding:24px;border-radius:15px;box-shadow:var(--shadow);
+ transition:transform .2s;
+}
+.card:hover{transform:translateY(-4px)}
+.card-icon{font-size:32px;margin-bottom:13px}
+.card h3{font-size:18px;margin-bottom:9px;color:var(--navy)}
+.card p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.card a{color:var(--blue);font-weight:700;font-size:14px}
+.soft{background:#eaf3ff}
+.emergency{
+ background:linear-gradient(110deg,#8e1727,#d83b4c);
+ color:white;border-radius:18px;padding:32px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:20px;
+}
+.emergency p{color:#ffe4e8;margin-top:6px}
+.emergency a{
+ background:white;color:#a7192e;padding:13px 20px;
+ border-radius:9px;font-weight:bold;white-space:nowrap;
+}
+.tool-box{
+ max-width:700px;margin:auto;background:white;
+ border:1px solid var(--border);padding:27px;
+ border-radius:16px;box-shadow:var(--shadow);
+}
+.tool-box label{display:block;font-weight:bold;margin:12px 0 6px}
+.tool-box input{
+ width:100%;padding:12px;border:1px solid #ccd8e6;
+ border-radius:8px;
+}
+.tool-box button{
+ margin-top:15px;background:var(--blue);color:white;
+ border:0;padding:12px 18px;border-radius:8px;
+}
+#chat-output,#tool-result{
+ margin-top:16px;padding:14px;background:#eff6ff;
+ border-radius:9px;white-space:pre-wrap;
+}
+footer{background:var(--navy);color:#dce8f7;padding:35px 0}
+.footer-content{
+ display:flex;justify-content:space-between;gap:20px;
+ flex-wrap:wrap;
+}
+footer p{font-size:13px;color:#afc2d8}
+footer a{color:#6ce6ed}
+.accessibility{
+ position:fixed;bottom:16px;right:16px;z-index:90;
+ background:white;border:1px solid var(--border);
+ padding:9px;border-radius:12px;box-shadow:var(--shadow);
+}
+.accessibility button{padding:5px 9px;margin:2px}
+.high-contrast{background:#000!important;color:#fff!important}
+.high-contrast .card,.high-contrast .tool-box{
+ background:#111;color:#fff;border:1px solid white
+}
+.high-contrast h2,.high-contrast h3{color:#fff}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .nav-links{
+ display:none;position:absolute;top:72px;left:0;right:0;
+ background:var(--navy);padding:20px;
+ flex-direction:column;align-items:flex-start;
+ }
+ .nav-links.show{display:flex}
+ .menu-btn{display:block}
+}
+@media(max-width:550px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:65px 0}
+ .emergency{align-items:flex-start;flex-direction:column}
+ .section-title h2{font-size:25px}
+}
+</style>
+<!-- CSS DESIGN END -->
 </head>
 
 <body>
 
-  <!-- Navigation -->
-  <header class="navbar">
-    <a href="#home" class="brand">
-      <span class="brand-icon">N</span>
-      <span>
-        <strong>NammaOoru AI</strong>
-        <small>Healthcare for every family</small>
-      </span>
-    </a>
+<header>
+ <div class="container navbar">
+  <a class="logo" href="#home">Medical <span>AI+</span></a>
+  <button class="menu-btn" id="menu-toggle">☰ Menu</button>
+  <nav class="nav-links" id="navigation">
+   <a href="#home">Home</a>
+   <a href="#services">Services</a>
+   <a href="#assistant">AI Assistant</a>
+   <a href="#emergency">Emergency</a>
+   <a href="#about">About</a>
+  </nav>
+ </div>
+</header>
 
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#about">About</a>
-    </nav>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="tag">YOUR DIGITAL HEALTHCARE COMPANION</span>
+   <h1>Smarter Healthcare.<br><span>Better Living.</span></h1>
+   <p>
+    Explore healthcare information, learn basic first aid,
+    find nearby hospitals and access helpful digital health tools
+    in one place.
+   </p>
+   <div class="actions">
+    <a class="btn primary" href="#services">Explore Services →</a>
+    <a class="btn secondary" href="#assistant">Explore AI Assistant</a>
+   </div>
+  </div>
+  <div class="hero-panel">
+   <div class="hero-icon">🩺</div>
+   <h2>Healthcare made simpler</h2>
+   <p>
+    A digital platform designed to make healthcare information
+    easier to access and understand.
+   </p>
+  </div>
+ </div>
+</section>
 
-    <a href="#dashboard" class="nav-button">Explore Demo ↗</a>
+<section id="services">
+ <div class="container">
+  <div class="section-title">
+   <h2>Our Healthcare Services</h2>
+   <p>Helpful digital tools for everyday healthcare needs.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="card-icon">🤖</div>
+    <h3>Medical AI Assistant</h3>
+    <p>Explore general health information and educational guidance.</p>
+    <a href="#assistant">Explore Assistant →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🚑</div>
+    <h3>Emergency Support</h3>
+    <p>Find important emergency contact information.</p>
+    <a href="#emergency">View Emergency →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🏥</div>
+    <h3>Hospital Finder</h3>
+    <p>Search for hospitals and healthcare facilities nearby.</p>
+    <a href="#hospital">Find Hospitals →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">🩹</div>
+    <h3>First Aid Education</h3>
+    <p>Learn basic first-aid information and safety practices.</p>
+    <a href="#first-aid">Learn First Aid →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">💊</div>
+    <h3>Medicine Reminder</h3>
+    <p>Use a simple tool to note your medicine schedule.</p>
+    <a href="#reminder">Open Reminder →</a>
+   </article>
+   <article class="card">
+    <div class="card-icon">💚</div>
+    <h3>Health Tips</h3>
+    <p>Read simple educational tips for healthy daily habits.</p>
+    <a href="#health-tips">Read Tips →</a>
+   </article>
+  </div>
+ </div>
+</section>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation" aria-expanded="false">
-      ☰
-    </button>
-  </header>
+<section class="soft" id="assistant">
+ <div class="container">
+  <div class="section-title">
+   <h2>Medical AI Assistant</h2>
+   <p>A basic educational demo assistant.</p>
+  </div>
+  <div class="tool-box">
+   <label for="question">Enter your general health question</label>
+   <input id="question" placeholder="Example: How can I maintain good sleep?">
+   <button id="ask-button">Get Educational Information</button>
+   <div id="chat-output" aria-live="polite">
+    Your educational response will appear here.
+   </div>
+   <p style="font-size:12px;color:#64758b;margin-top:12px">
+    This is a demonstration assistant, not a real AI medical service.
+   </p>
+  </div>
+ </div>
+</section>
 
-  <main>
+<section id="emergency">
+ <div class="container">
+  <div class="emergency">
+   <div>
+    <h2>🚨 Need Emergency Assistance?</h2>
+    <p>For emergencies in India, call the national emergency number 112.</p>
+   </div>
+   <a href="tel:112">Call 112</a>
+  </div>
+ </div>
+</section>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="hero-content">
+<section id="hospital" class="soft">
+ <div class="container">
+  <div class="section-title">
+   <h2>Find Nearby Hospitals</h2>
+   <p>Search hospitals using Google Maps.</p>
+  </div>
+  <div class="tool-box">
+   <label for="hospital-location">Enter your location</label>
+   <input id="hospital-location" placeholder="Example: Chennai">
+   <button id="hospital-search">Search Hospitals</button>
+  </div>
+ </div>
+</section>
 
-        <span class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          HEALTHCARE FOLLOW-UP, MADE SIMPLE
-        </span>
+<section id="first-aid">
+ <div class="container">
+  <div class="section-title">
+   <h2>Basic First Aid Education</h2>
+   <p>Learn general safety information.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="card-icon">🔥</div>
+    <h3>Burns</h3>
+    <p>Cool a minor burn under cool running water for 20 minutes. Do not apply ice or creams. Seek medical help for serious burns.</p>
+   </article>
+   <article class="card">
+    <div class="card-icon">🩹</div>
+    <h3>Minor Cuts</h3>
+    <p>Apply gentle pressure with clean material to control bleeding. Get medical help if bleeding is severe or does not stop.</p>
+   </article>
+   <article class="card">
+    <div class="card-icon">❤️</div>
+    <h3>Unresponsive Person</h3>
+    <p>Call emergency services immediately. Follow the emergency operator's instructions and begin CPR if trained.</p>
+   </article>
+  </div>
+ </div>
+</section>
 
-        <h1>
-          Better care doesn't
-          <span>stop at the hospital.</span>
-        </h1>
+<section class="soft" id="health-tips">
+ <div class="container">
+  <div class="section-title">
+   <h2>Healthy Living Tips</h2>
+   <p>Small everyday habits can support your wellbeing.</p>
+  </div>
+  <div class="grid">
+   <article class="card"><div class="card-icon">💧</div><h3>Stay Hydrated</h3><p>Drink water regularly according to your needs and activity.</p></article>
+   <article class="card"><div class="card-icon">🥗</div><h3>Balanced Nutrition</h3><p>Choose a varied diet with vegetables, fruits and nutritious foods.</p></article>
+   <article class="card"><div class="card-icon">🚶</div><h3>Stay Active</h3><p>Include suitable physical activity in your daily routine.</p></article>
+  </div>
+ </div>
+</section>
 
-        <p class="hero-description">
-          Helping patients and families stay connected to their
-          healthcare journey through organised follow-ups,
-          medicine reminders and accessible support.
-        </p>
+<section id="reminder">
+ <div class="container">
+  <div class="section-title">
+   <h2>Medicine Schedule Notes</h2>
+   <p>Make a simple note of your medicine schedule.</p>
+  </div>
+  <div class="tool-box">
+   <label for="medicine-name">Medicine name</label>
+   <input id="medicine-name" placeholder="Enter medicine name">
+   <label for="medicine-time">Reminder time</label>
+   <input id="medicine-time" type="time">
+   <button id="save-reminder">Save Schedule Note</button>
+   <div id="tool-result" aria-live="polite"></div>
+   <p style="font-size:12px;color:#64758b;margin-top:10px">
+    Demo only. This does not send notifications or replace medical advice.
+   </p>
+  </div>
+ </div>
+</section>
 
-        <div class="hero-actions">
-          <a href="#dashboard" class="button button-primary">
-            Explore the platform →
-          </a>
+<section id="about" class="soft">
+ <div class="container">
+  <div class="section-title">
+   <h2>About Medical AI</h2>
+   <p>Making healthcare information easier to access.</p>
+  </div>
+  <div class="tool-box">
+   <p>
+    Medical AI is a digital healthcare information project that
+    brings educational health resources, first-aid guidance and
+    useful healthcare tools together in one platform.
+   </p>
+   <p style="margin-top:12px">
+    It is designed to support awareness and access to information.
+    It does not replace qualified doctors, diagnosis or treatment.
+   </p>
+  </div>
+ </div>
+</section>
+</main>
 
-          <a href="#how-it-works" class="button button-secondary">
-            Discover how it works
-          </a>
-        </div>
+<footer>
+ <div class="container footer-content">
+  <div>
+   <h2>Medical AI+</h2>
+   <p>Your Digital Healthcare Companion</p>
+  </div>
+  <div>
+   <p>For health emergencies, contact emergency services.</p>
+   <p>India Emergency Number: 112</p>
+  </div>
+  <p>© <span id="current-year"></span> Medical AI. Educational project.</p>
+ </div>
+</footer>
 
-        <div class="hero-trust">
-          <span>✓ Family-centred care</span>
-          <span>✓ Accessible support</span>
-          <span>✓ Organised follow-ups</span>
-        </div>
+<div class="accessibility">
+ <button id="increase-font" aria-label="Increase font size">A+</button>
+ <button id="decrease-font" aria-label="Decrease font size">A-</button>
+ <button id="reset-font" aria-label="Reset font size">Reset</button>
+ <button id="high-contrast" aria-pressed="false">Contrast</button>
+</div>
 
-      </div>
+<!-- JAVASCRIPT START -->
+<script>
+"use strict";
 
-      <div class="hero-visual">
-        <div class="hero-decoration decoration-one"></div>
-        <div class="hero-decoration decoration-two"></div>
+// Navigation menu
+const menuToggle = document.getElementById("menu-toggle");
+const navigation = document.getElementById("navigation");
 
-        <div class="hero-card">
-          <div class="hero-card-header">
-            <div>
-              <span class="muted-label">CARE OVERVIEW</span>
-              <h3>Your health journey</h3>
-            </div>
-            <span class="health-icon">✚</span>
-          </div>
+menuToggle.addEventListener("click", () => {
+ navigation.classList.toggle("show");
+});
 
-          <div class="care-progress">
-            <div class="progress-circle">
-              <span>75%</span>
-            </div>
-            <div>
-              <strong>Care plan progress</strong>
-              <p>Keep your follow-ups organised.</p>
-            </div>
-          </div>
+navigation.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => navigation.classList.remove("show"));
+});
 
-          <div class="mini-task">
-            <span class="task-icon">💊</span>
-            <div>
-              <strong>Medicine schedule</strong>
-              <small>Organised reminders</small>
-            </div>
-            <span class="task-check">✓</span>
-          </div>
+// Current year
+document.getElementById("current-year").textContent =
+ new Date().getFullYear();
 
-          <div class="mini-task">
-            <span class="task-icon">📅</span>
-            <div>
-              <strong>Doctor follow-up</strong>
-              <small>Appointment tracking</small>
-            </div>
-            <span class="task-check">✓</span>
-          </div>
+// Educational assistant demo
+document.getElementById("ask-button").addEventListener("click", () => {
+ const question = document.getElementById("question").value.trim();
+ const output = document.getElementById("chat-output");
 
-          <div class="mini-task">
-            <span class="task-icon">👨‍👩‍👧</span>
-            <div>
-              <strong>Family support</strong>
-              <small>Caregiver coordination</small>
-            </div>
-            <span class="task-check">✓</span>
-          </div>
+ if (!question) {
+  output.textContent = "Please enter a question first.";
+  return;
+ }
 
-          <p class="demo-note">Illustrative dashboard · Demo data</p>
-        </div>
-      </div>
-    </section>
+ output.textContent =
+ "Thank you for your question: " + question +
+ "\n\nThis website currently provides a demonstration only. " +
+ "It does not have a connected medical AI model yet. " +
+ "Please consult a qualified healthcare professional for personal medical advice.";
+});
 
-    <!-- Mission strip -->
-    <section class="mission-strip">
-      <div>
-        <span class="mission-symbol">♡</span>
-        <div>
-          <strong>Care beyond consultation</strong>
-          <p>Supporting the journey after a hospital visit.</p>
-        </div>
-      </div>
+// Hospital finder
+document.getElementById("hospital-search").addEventListener("click", () => {
+ const location = document.getElementById("hospital-location").value.trim();
 
-      <div>
-        <span class="mission-symbol">⌂</span>
-        <div>
-          <strong>Family-centred approach</strong>
-          <p>Helping families stay organised.</p>
-        </div>
-      </div>
+ if (!location) {
+  alert("Please enter your location.");
+  return;
+ }
 
-      <div>
-        <span class="mission-symbol">✚</span>
-        <div>
-          <strong>Accessible healthcare</strong>
-          <p>Designed with communities in mind.</p>
-        </div>
-      </div>
-    </section>
+ const url = "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("hospitals near " + location);
 
-    <!-- Problem and solution -->
-    <section class="section problem-section" id="about">
-      <div class="section-heading">
-        <span class="eyebrow">WHY NAMMAOORU AI?</span>
-        <h2>Healthcare needs don't end<br>when patients return home.</h2>
-        <p>
-          Families may struggle to organise follow-up appointments,
-          prescribed medicine schedules and post-discharge care.
-          NammaOoru AI aims to make these steps easier to manage.
-        </p>
-      </div>
+ window.open(url, "_blank", "noopener,noreferrer");
+});
 
-      <div class="problem-grid">
-        <article class="problem-card">
-          <span>01</span>
-          <div class="problem-icon">📋</div>
-          <h3>Scattered information</h3>
-          <p>
-            Important care instructions and reports can be difficult
-            for families to organise and retrieve.
-          </p>
-        </article>
+// Medicine schedule note
+document.getElementById("save-reminder").addEventListener("click", () => {
+ const medicine = document.getElementById("medicine-name").value.trim();
+ const time = document.getElementById("medicine-time").value;
+ const result = document.getElementById("tool-result");
 
-        <article class="problem-card">
-          <span>02</span>
-          <div class="problem-icon">⏰</div>
-          <h3>Missed follow-ups</h3>
-          <p>
-            Patients may find it difficult to keep track of
-            appointments and prescribed schedules.
-          </p>
-        </article>
+ if (!medicine || !time) {
+  result.textContent = "Please enter both medicine name and time.";
+  return;
+ }
 
-        <article class="problem-card">
-          <span>03</span>
-          <div class="problem-icon">🤝</div>
-          <h3>Limited coordination</h3>
-          <p>
-            Families and caregivers need a clearer way to organise
-            ongoing care responsibilities.
-          </p>
-        </article>
-      </div>
-    </section>
+ result.textContent = "Schedule note: " + medicine + " — " + time +
+  ". This is saved only on this screen; no notification will be sent.";
+});
 
-    <!-- Features -->
-    <section class="section features-section" id="features">
-      <div class="section-heading">
-        <span class="eyebrow">OUR PLATFORM</span>
-        <h2>One organised place<br>for continued care.</h2>
-        <p>
-          A proposed set of digital tools to help patients,
-          caregivers and families manage healthcare follow-ups.
-        </p>
-      </div>
+// Accessibility
+let fontSize = 16;
 
-      <div class="features-grid">
+document.getElementById("increase-font").addEventListener("click", () => {
+ fontSize = Math.min(fontSize + 1, 22);
+ document.body.style.fontSize = fontSize + "px";
+});
 
-        <article class="feature-card feature-highlight">
-          <div class="feature-icon">💊</div>
-          <h3>Medicine reminders</h3>
-          <p>
-            Organise prescribed medicine schedules and help patients
-            keep track of reminders.
-          </p>
-          <span class="feature-tag">Care management</span>
-        </article>
+document.getElementById("decrease-font").addEventListener("click", () => {
+ fontSize = Math.max(fontSize - 1, 12);
+ document.body.style.fontSize = fontSize + "px";
+});
 
-        <article class="feature-card">
-          <div class="feature-icon">📅</div>
-          <h3>Appointment tracking</h3>
-          <p>
-            Keep upcoming doctor appointments and follow-up dates
-            organised in one place.
-          </p>
-          <span class="feature-tag">Follow-up support</span>
-        </article>
+document.getElementById("reset-font").addEventListener("click", () => {
+ fontSize = 16;
+ document.body.style.fontSize = "";
+});
 
-        <article class="feature-card">
-          <div class="feature-icon">👨‍👩‍👧</div>
-          <h3>Family & caregiver support</h3>
-          <p>
-            Help authorised family members stay informed about
-            care schedules and responsibilities.
-          </p>
-          <span class="feature-tag">Family-centred</span>
-        </article>
+document.getElementById("high-contrast").addEventListener("click", event => {
+ document.body.classList.toggle("high-contrast");
+ const enabled = document.body.classList.contains("high-contrast");
+ event.currentTarget.setAttribute("aria-pressed", String(enabled));
+});
+</script>
+<!-- JAVASCRIPT END -->
 
-        <article class="feature-card">
-          <div class="feature-icon">📁</div>
-          <h3>Healthcare documents</h3>
-          <p>
-            An organised place for patients to manage reports,
-            prescriptions and other healthcare documents.
-          </p>
-          <span class="feature-tag">Digital records</span>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🩺</div>
-          <h3>Healthcare professional access</h3>
-          <p>
-            A proposed connection to doctors and nursing
-            professionals for appropriate support.
-          </p>
-          <span class="feature-tag">Professional support</span>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🌐</div>
-          <h3>Language accessibility</h3>
-          <p>
-            An inclusive experience designed to support
-            communication in English and Indian languages.
-          </p>
-          <span class="feature-tag">Inclusive design</span>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section workflow-section" id="how-it-works">
-      <div class="section-heading">
-        <span class="eyebrow">SIMPLE AND ORGANISED</span>
-        <h2>How NammaOoru AI works</h2>
-        <p>
-          A proposed care-continuity journey that keeps patients
-          and their families better organised.
-        </p>
-      </div>
-
-      <div class="workflow-grid">
-        <article class="workflow-step">
-          <div class="workflow-number">01</div>
-          <div class="workflow-icon">🏥</div>
-          <h3>Receive care instructions</h3>
-          <p>
-            Start with the care information and instructions
-            provided by the healthcare professional.
-          </p>
-        </article>
-
-        <article class="workflow-step">
-          <div class="workflow-number">02</div>
-          <div class="workflow-icon">📱</div>
-          <h3>Organise your care</h3>
-          <p>
-            Arrange approved reminders, appointments and
-            relevant healthcare documents.
-          </p>
-        </article>
-
-        <article class="workflow-step">
-          <div class="workflow-number">03</div>
-          <div class="workflow-icon">🤝</div>
-          <h3>Stay connected</h3>
-          <p>
-            Keep families informed and access appropriate
-            healthcare support when needed.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Demo dashboard -->
-    <section class="section dashboard-section" id="dashboard">
-      <div class="dashboard-heading">
-        <div>
-          <span class="eyebrow">INTERACTIVE PREVIEW</span>
-          <h2>Your care, organised.</h2>
-          <p>Explore a sample patient dashboard using demonstration data.</p>
-        </div>
-        <span class="demo-badge">DEMO PREVIEW</span>
-      </div>
-
-      <div class="dashboard">
-        <aside class="dashboard-sidebar">
-          <div class="dashboard-brand">N <strong>NammaOoru AI</strong></div>
-          <span class="sidebar-label">OVERVIEW</span>
-          <a href="#dashboard" class="sidebar-link active">▦ Dashboard</a>
-          <a href="#reminders" class="sidebar-link">◷ Reminders</a>
-          <a href="#documents" class="sidebar-link">▤ Documents</a>
-          <a href="#appointments" class="sidebar-link">♡ Appointments</a>
-          <p class="sidebar-disclaimer">Sample interface only</p>
-        </aside>
-
-        <div class="dashboard-main">
-          <div class="dashboard-welcome">
-            <div>
-              <span class="muted-label">PATIENT DASHBOARD</span>
-              <h3>Welcome to your care space</h3>
-              <p>Here is a preview of how your care information could be organised.</p>
-            </div>
-            <span class="avatar">P</span>
-          </div>
-
-          <div class="dashboard-stats">
-            <div class="dash-stat">
-              <span>💊</span>
-              <small>Medicine schedules</small>
-              <strong>02</strong>
-            </div>
-            <div class="dash-stat">
-              <span>📅</span>
-              <small>Upcoming appointments</small>
-              <strong>01</strong>
-            </div>
-            <div class="dash-stat">
-              <span>📁</span>
-              <small>Saved documents</small>
-              <strong>03</strong>
-            </div>
-          </div>
-
-          <div class="dashboard-panels">
-            <div class="dashboard-panel" id="reminders">
-              <div class="panel-heading">
-                <h4>Today's reminders</h4>
-                <span>Sample</span>
-              </div>
-
-              <div class="reminder-item">
-                <span class="reminder-symbol">💊</span>
-                <div>
-                  <strong>Medicine reminder</strong>
-                  <small>Sample schedule · 9:00 AM</small>
-                </div>
-                <span class="reminder-status">Demo</span>
-              </div>
-
-              <div class="reminder-item">
-                <span class="reminder-symbol">📅</span>
-                <div>
-                  <strong>Follow-up appointment</strong>
-                  <small>Sample schedule · 4:00 PM</small>
-                </div>
-                <span class="reminder-status">Demo</span>
-              </div>
-            </div>
-
-            <div class="dashboard-panel" id="appointments">
-              <div class="panel-heading">
-                <h4>Care overview</h4>
-                <span>Preview</span>
-              </div>
-              <div class="care-overview">
-                <span class="overview-icon">♡</span>
-                <div>
-                  <strong>Stay organised</strong>
-                  <p>Keep your approved care instructions and follow-ups together.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="dashboard-panel document-panel" id="documents">
-            <div class="panel-heading">
-              <h4>Healthcare documents</h4>
-              <span>Sample records</span>
-            </div>
-            <div class="document-row">
-              <span>📄</span>
-              <div>
-                <strong>Medical report</strong>
-                <small>Demonstration document</small>
-              </div>
-              <span class="document-label">Sample</span>
-            </div>
-            <div class="document-row">
-              <span>📄</span>
-              <div>
-                <strong>Prescription record</strong>
-                <small>Demonstration document</small>
-              </div>
-              <span class="document-label">Sample</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust and safety -->
-    <section class="section safety-section">
-      <div class="safety-card">
-        <div class="safety-icon">🛡️</div>
-        <div>
-          <span class="eyebrow">CARE WITH RESPONSIBILITY</span>
-          <h2>Your health information deserves care.</h2>
-          <p>
-            Healthcare information should be handled with privacy,
-            consent and appropriate security. Medical decisions
-            must remain with qualified healthcare professionals.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="final-cta">
-      <span class="eyebrow">A BETTER CONNECTED CARE JOURNEY</span>
-      <h2>Because every family<br>deserves continued care.</h2>
-      <p>
-        Building a more organised and accessible healthcare
-        follow-up experience for communities.
-      </p>
-      <a href="#dashboard" class="button button-light">Explore the demo ↑</a>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <a href="#home" class="brand footer-brand">
-      <span class="brand-icon">N</span>
-      <span>
-        <strong>NammaOoru AI</strong>
-        <small>Healthcare for every family</small>
-      </span>
-    </a>
-
-    <p>Student-built healthcare technology prototype.</p>
-    <p class="footer-note">
-      Not a medical service. Not affiliated with any hospital or government body.
-      Do not use this prototype for emergencies or medical decisions.
-    </p>
-    <span>© 2026 NammaOoru AI · Prototype</span>
-  </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>
